@@ -40,7 +40,7 @@ if (-not (Test-Path -LiteralPath $srcDir)) {
   Log "缺源目录 $srcDir（20:30 晚批可能整批未跑），无可补发内容，仅记录"
   exit 0
 }
-$cards = @(Get-ChildItem -LiteralPath $srcDir -Filter *.html -File -ErrorAction SilentlyContinue)
+$cards = @(Get-ChildItem -LiteralPath $srcDir -Filter *_2030.html -File -ErrorAction SilentlyContinue)
 if ($cards.Count -eq 0) {
   Log "源目录 $srcDir 无卡片，无可补发内容，仅记录"
   exit 0
