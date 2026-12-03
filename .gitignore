@@ -1,0 +1,9 @@
+# 任何凭据都不入库
+*.pem
+*.key
+id_ed25519*
+signals_mirror_*
+.credentials
+credentials/
+凭据/
+.env
