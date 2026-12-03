@@ -14,6 +14,12 @@
 - 引用段落因脱敏处理**非逐字原文**；原文存档留在本地，不入库。
 - 不含任何凭据、内部路径、webhook、原始研报全文。
 
+## 站点地址
+
+- 索引：`https://cogitere-crypto.github.io/signals-mirror/index.json`
+- 最新一批：`https://cogitere-crypto.github.io/signals-mirror/latest.md`
+- 源码仓：`https://github.com/cogitere-crypto/signals-mirror`（public，只读）
+
 ## 批次命名
 
 `YYYYMMDD_0700`（早批，窗口前一日 20:30 → 当日 07:00） / `YYYYMMDD_2030`（晚批，窗口当日 07:00 → 20:30）
