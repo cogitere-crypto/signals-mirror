@@ -5,6 +5,7 @@
 - `daily/YYYY-MM-DD.md.enc`：纯文本版（给大模型读）
 - `daily/YYYY-MM-DD.html.enc`：网页版（含图）
 - `daily/latest.md.enc`：最新一期纯文本版
+- `daily/latest.html.enc`：最新一期网页版
 
 解密（把口令存成本地文件 pass.txt）：
 
