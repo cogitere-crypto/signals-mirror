@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T09:25:10+08:00",
+ "updated_at": "2026-12-03T20:45:05+08:00",
  "sanitized": true,
  "notice": "研究机构名以「首字（行业标签）」表示（同批首字冲突以①②③区分），如 高（美资投行）；引用段为脱敏摘录，非逐字原文。",
  "tag_legend": {
@@ -7,11 +7,83 @@
   "方法论": "长半衰期（ttl-days=0，常青）：框架/深度/策略，可长期作为推理前提",
   "个案": "个案（ttl-days=365）：单一公司或事件，保留 1 年"
  },
- "latest_batch": "20261202_2030",
- "latest_file": "signals/2026-12/20261202_2030/all.md",
- "count_batches": 9,
- "count_items": 88,
+ "latest_batch": "20261203_2030",
+ "latest_file": "signals/2026-12/20261203_2030/all.md",
+ "count_batches": 10,
+ "count_items": 95,
  "batches": [
+  {
+   "batch": "20261203_2030",
+   "date": "2026-12-03",
+   "count": 7,
+   "dir": "signals/2026-12/20261203_2030",
+   "all": "signals/2026-12/20261203_2030/all.md",
+   "items": [
+    {
+     "no": "01",
+     "board": "公众号精读",
+     "title": "量化PR苦苦支撑的一年",
+     "file": "signals/2026-12/20261203_2030/01.md",
+     "chars": 1055,
+     "tag": "方法论",
+     "ttl_days": 0
+    },
+    {
+     "no": "02",
+     "board": "公众号精读",
+     "title": "Aschenbrenner的第五封信方向对了波动错了",
+     "file": "signals/2026-12/20261203_2030/02.md",
+     "chars": 1121,
+     "tag": "方法论",
+     "ttl_days": 0
+    },
+    {
+     "no": "03",
+     "board": "公众号精读",
+     "title": "野（日资投行）1520亿美元的中国AI算力市场国产化提速",
+     "file": "signals/2026-12/20261203_2030/03.md",
+     "chars": 1332,
+     "tag": "方法论",
+     "ttl_days": 0
+    },
+    {
+     "no": "04",
+     "board": "公众号精读",
+     "title": "镍注销仓单激增与配额收紧共振",
+     "file": "signals/2026-12/20261203_2030/04.md",
+     "chars": 1225,
+     "tag": "方法论",
+     "ttl_days": 0
+    },
+    {
+     "no": "05",
+     "board": "公众号精读",
+     "title": "宁水月度观察11月V型反转与四类资产",
+     "file": "signals/2026-12/20261203_2030/05.md",
+     "chars": 1219,
+     "tag": "方法论",
+     "ttl_days": 0
+    },
+    {
+     "no": "06",
+     "board": "公众号精读",
+     "title": "TwoSigma9亿美元事故背后的Agent风控",
+     "file": "signals/2026-12/20261203_2030/06.md",
+     "chars": 1148,
+     "tag": "方法论",
+     "ttl_days": 0
+    },
+    {
+     "no": "07",
+     "board": "研报汇总",
+     "title": "研报汇总美国就业与FOMC企业AI采用德日结构问题",
+     "file": "signals/2026-12/20261203_2030/07.md",
+     "chars": 1282,
+     "tag": "个案",
+     "ttl_days": 365
+    }
+   ]
+  },
   {
    "batch": "20261202_2030",
    "date": "2026-12-02",
