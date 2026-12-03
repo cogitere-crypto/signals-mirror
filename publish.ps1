@@ -43,5 +43,21 @@ while ((Get-Date) -lt $deadline) {
 if (-not $ok) { throw "Pages 校验失败：$site/index.json 未返回 200" }
 
 Write-Output "published $msg"
+
+# 4) 心跳落盘（供凌晨 04:00 兜底判断上一批是否真的上线）
+$hb = [ordered]@{
+  published_at = (Get-Date -Format "yyyy-MM-dd HH:mm:ss")
+  commit       = (git -C $mirror rev-parse --short HEAD)
+}
+try {
+  $idx = Invoke-RestMethod -Uri "$site/index.json" -TimeoutSec 20
+  $hb.latest_batch     = $idx.latest_batch
+  $hb.index_updated_at = $idx.updated_at
+  $hb.count_items      = $idx.count_items
+} catch {
+  $hb.index_error = $_.Exception.Message
+}
+$hb | ConvertTo-Json | Set-Content -LiteralPath "$root\logs\mirror_heartbeat.json" -Encoding utf8
+
 Write-Output "index:  $site/index.json"
 Write-Output "latest: $site/latest.md"
