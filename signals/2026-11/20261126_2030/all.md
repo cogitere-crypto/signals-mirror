@@ -1370,15 +1370,15 @@ Frank Long 的框架是：输入＝外部环境（新闻、价格、监管文件
 
 ---
 
-## 14｜SU（欧资投行）tack｜SU（欧资投行）tack汇总｜SemiAnalysis
+## 14｜Substack｜Substack汇总｜SemiAnalysis
 
-SU（欧资投行）tack
+Substack
 
-SU（欧资投行）tack汇总：SemiAnalysis GDPx 评测新模型
+Substack汇总：SemiAnalysis GDPx 评测新模型
 
  SemiAnalysis（Dylan Patel） 2026-11-26 08:05 CST 窗口新增 1 条 / Jukan 0 条 
 
- 本批 SU（欧资投行）tack 窗口（近 3 天）共 1 条新增 ：SemiAnalysis《Evaluating Recent Model Releases on GDPx》（2026-11-26 08:05 CST）。Jukan（SemiconSam）窗口内 0 条。按口径汇总为 1 份，SemiAnalysis 取 标题＋摘要级要点 （正文仅抓到前 2000 字，不做全文精读）。
+ 本批 Substack 窗口（近 3 天）共 1 条新增 ：SemiAnalysis《Evaluating Recent Model Releases on GDPx》（2026-11-26 08:05 CST）。Jukan（SemiconSam）窗口内 0 条。按口径汇总为 1 份，SemiAnalysis 取 标题＋摘要级要点 （正文仅抓到前 2000 字，不做全文精读）。
 
 一、这篇在讲什么
 

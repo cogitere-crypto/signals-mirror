@@ -869,9 +869,9 @@ Neocloud 融资是否出现第一例实质性违约或重组。
 
 ---
 
-## 10｜SU（欧资投行）tack｜SemiAnalysis｜Trainium3 推
+## 10｜Substack｜SemiAnalysis｜Trainium3 推
 
-SU（欧资投行）tack
+Substack
 
 SemiAnalysis：Trainium3 推理性价比反超 GB300，73.5% 毛利 vs 53%
 

@@ -1233,9 +1233,9 @@ LLM 阵营用“文本/代码符号 + 1000Hz 扭矩适配器”；机器人厂�
 
 ---
 
-## 12｜SU（欧资投行）tack精读｜SemiAnalysis网络安全COVID时刻
+## 12｜Substack精读｜SemiAnalysis网络安全COVID时刻
 
-SU（欧资投行）tack精读
+Substack精读
 
 SemiAnalysis网络安全COVID时刻
 

@@ -53,12 +53,12 @@
 
 一句话定调全文。它把"政策"与"资金"拆成两个独立变量，后面的概率分布和换仓建议都建立在这个拆分上。
 
- P6 The State Council issued a rare midday statement reaffirming market stability, explicitly C（美资投行）ng the national team's backstop, pledging to channel long-term capital into equities, and encouraging listed companies to step up dividends and buybacks.
+ P6 The State Council issued a rare midday statement reaffirming market stability, explicitly citing the national team's backstop, pledging to channel long-term capital into equities, and encouraging listed companies to step up dividends and buybacks.
  译：国务院罕见在午间发布声明重申市场稳定，明确提及国家队托底，承诺引导长期资金进入股市，并鼓励上市公司加大分红与回购。 
 
 "rare midday"是事实层面的稀缺性证据：交易时段发通稿意味着政策层对当日盘面有直接诉求。
 
- P6 Market support has now been elevated to the highest level of government; however, no incremental funding size has been specified , so this leg reflects a repair in sentiment more than a sU（欧资投行）tantive improvement in liquidity.
+ P6 Market support has now been elevated to the highest level of government; however, no incremental funding size has been specified , so this leg reflects a repair in sentiment more than a substantive improvement in liquidity.
  译：市场支持现已提升至政府最高层级；但没有指定任何增量资金规模，因此这一轮更多体现为情绪修复，而非流动性的实质改善。 
 
 这是全文的证据核心，也是唯一一处把"最高层级"与"没有规模"并置的地方。

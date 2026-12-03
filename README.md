@@ -4,7 +4,9 @@
 
 ## 读法（给模型的一句话协议）
 
-1. `GET /index.json` → 读 `latest_batch`、`latest_file`
+完整接入说明见 **[AI-INGEST.md](AI-INGEST.md)**（字段、标签、引用边界、容量与寿命都在里面）。
+
+1. `GET /index.json` → 读 `latest_batch`、`latest_file`、`items[].tag`
 2. `GET /latest.md` → 最新一批全文（Markdown 纯文本）
 3. 需要历史：按 `index.json` 中 `batches[].items[].file` 逐篇取，如 `signals/2026-12/20261202_2030/01.md`
 
