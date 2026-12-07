@@ -1,0 +1,59 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Everything Store Now Sells Annapurna Silicon</title>
+<style>
+:root{--ink:#1a3a5c;--gold:#c8a45c;--bg:#fbfaf7;}
+*{box-sizing:border-box;}
+body{margin:0;padding:14px 14px 18px;background:var(--bg);color:#22262b;
+ font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.62;}
+.wrap{max-width:720px;margin:0 auto;}
+.kicker{color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:6px;}
+h1{color:var(--ink);font-size:20px;line-height:1.4;margin:0 0 8px;font-weight:700;}
+.meta{color:#7b8794;font-size:12px;border-bottom:1px solid #e3ddd0;padding-bottom:8px;margin-bottom:12px;}
+h2{color:var(--ink);font-size:16px;margin:20px 0 8px;padding-left:8px;border-left:3px solid var(--gold);}
+h3{color:var(--ink);font-size:14.5px;margin:14px 0 6px;}
+p{margin:6px 0;}
+.q{background:#fff;border-left:3px solid var(--ink);padding:8px 10px;margin:8px 0;font-size:14px;color:#333;}
+.q .pn{color:var(--gold);font-weight:700;margin-right:4px;}
+.q .rd{display:block;color:#6b7785;font-size:13px;margin-top:4px;}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px;}
+th{background:var(--ink);color:#fff;text-align:left;padding:5px 7px;font-weight:600;}
+td{border-bottom:1px solid #e6e0d4;padding:5px 7px;}
+.k{color:var(--ink);font-weight:700;}
+.note{color:#8a6d3b;background:#f7f1e3;padding:6px 9px;font-size:13px;margin:10px 0;}
+ul,ol{margin:6px 0 6px 18px;padding:0;}
+li{margin:3px 0;}
+.foot{border-top:1px solid #e3ddd0;margin-top:16px;padding-top:8px;color:#9aa4ae;font-size:12px;}
+</style>
+</head><body><div class="wrap">
+<div class="kicker">Substack 汇总 · SemiAnalysis</div><h1>The Everything Store Now Sells Annapurna Silicon</h1><div class="meta">2026-12-04 04:01 UTC ｜ 标题级要点（全文未取回）｜ 汇总 1 份</div>
+
+<h2>本期条目</h2>
+<p><b>SemiAnalysis｜The Everything Store Now Sells Annapurna Silicon</b>（2026-12-04 04:01 UTC）<br>
+副标题：<i>AWS Re:Invent 2026 Wrap, Amazon Enters the Low Latency Arena with Trainium3SR, Trainium4, Graviton5, Ergo</i></p>
+<p class="note">说明：本条为标题级要点（RSS 仅提供摘要与正文开头，全文 3.5 万字符未取回），以下只做标题与摘要可支撑的判断，不对其未读部分下结论。</p>
+
+<h2>标题级要点</h2>
+<ol>
+<li><b>"Everything Store 开始卖 Annapurna 芯片"</b>：亚马逊自研芯片（Annapurna Labs）从"内部自用"转向"对外销售/对外供给"的姿态，是本篇的核心命题。这与此前 Trainium 只服务 AWS 内部的定位不同。</li>
+<li><b>Re:Invent 2026 的四条产品线</b>：Trainium3SR（低延迟赛道的新品）、Trainium4、Graviton5、Ergo——即训练/推理芯片、CPU、以及一个新的代号产品同时在台面上。</li>
+<li><b>关键性能口径</b>：摘要称 Trainium3 已进入 InferenceX 基准，并在"每美元性能"上优于 GB300；SemiAnalysis 的微基准结果用于验证 Annapurna 的表现。</li>
+<li><b>历史脉络</b>：作者回顾自己对 Trainium2 的判断——亚马逊"正走在在芯片、系统、软件编译器/框架层面提供有竞争力定制芯片的路上"，一年后称 Trainium3 为"Amazon Basics TPU"，现在认为其"终于证明了自己"。</li>
+</ol>
+
+<h2>为什么值得跟</h2>
+<ul>
+<li><b>对英伟达的边际压力来自"每美元性能"而非绝对性能</b>：如果 Trainium3 在推理场景的性价比真的超过 GB300，云厂商的采购结构会先变，英伟达的推理份额再变。这比"谁算得快"更接近采购决策。</li>
+<li><b>对外销售改变产业链关系</b>：自研芯片一旦外供，Annapurna 就从成本中心变成产品线，牵动 Marvell/Alchip 类 ASIC 伙伴、先进封装与 HBM 配额的分配。</li>
+<li><b>低延迟赛道（Trainium3SR）是新战场</b>：推理的竞争正在从"吞吐"切到"时延"，对应的是智能体与实时风控类应用，而不是批量离线推理。</li>
+</ul>
+
+<h2>待验证</h2>
+<ol>
+<li>Trainium3 在 InferenceX 上的"每美元性能"具体倍数与测试条件（是否同等精度、同等 batch、同等互联）。</li>
+<li>是否真的对外销售，还是仅向特定云厂商/合作方供货；定价与软件栈（Neuron）开放程度如何。</li>
+<li>Trainium4 的时间表与 HBM 配置，是否与美光/海力士的 HBM4 产能节奏对齐。</li>
+</ol>
+
+<div class="foot">本卡为信息整理与逻辑拆解，不构成投资建议。引文标段落号，一字未改。</div>
+</div></body></html>

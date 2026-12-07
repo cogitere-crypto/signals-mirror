@@ -1,0 +1,101 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GIM：如何评估金融 Agent 的预测能力？</title>
+<style>
+:root{--ink:#1a3a5c;--gold:#c8a45c;--bg:#fbfaf7;}
+*{box-sizing:border-box;}
+body{margin:0;padding:14px 14px 18px;background:var(--bg);color:#22262b;
+ font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.62;}
+.wrap{max-width:720px;margin:0 auto;}
+.kicker{color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:6px;}
+h1{color:var(--ink);font-size:20px;line-height:1.4;margin:0 0 8px;font-weight:700;}
+.meta{color:#7b8794;font-size:12px;border-bottom:1px solid #e3ddd0;padding-bottom:8px;margin-bottom:12px;}
+h2{color:var(--ink);font-size:16px;margin:20px 0 8px;padding-left:8px;border-left:3px solid var(--gold);}
+h3{color:var(--ink);font-size:14.5px;margin:14px 0 6px;}
+p{margin:6px 0;}
+.q{background:#fff;border-left:3px solid var(--ink);padding:8px 10px;margin:8px 0;font-size:14px;color:#333;}
+.q .pn{color:var(--gold);font-weight:700;margin-right:4px;}
+.q .rd{display:block;color:#6b7785;font-size:13px;margin-top:4px;}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px;}
+th{background:var(--ink);color:#fff;text-align:left;padding:5px 7px;font-weight:600;}
+td{border-bottom:1px solid #e6e0d4;padding:5px 7px;}
+.k{color:var(--ink);font-weight:700;}
+.note{color:#8a6d3b;background:#f7f1e3;padding:6px 9px;font-size:13px;margin:10px 0;}
+ul,ol{margin:6px 0 6px 18px;padding:0;}
+li{margin:3px 0;}
+.foot{border-top:1px solid #e3ddd0;margin-top:16px;padding-top:8px;color:#9aa4ae;font-size:12px;}
+</style>
+</head><body><div class="wrap">
+<div class="kicker">公众号精读 · 狄奥尼索斯之歌</div><h1>GIM：如何评估金融 Agent 的预测能力？</h1><div class="meta">2026-12-04 11:36 ｜ 原文 53 段 ｜ 论文 arXiv:2611.01621 ｜ 引文标 P 号一字未改</div>
+
+<h2>一、核心论点拆解</h2>
+<h3>论点一：金融 Agent 的历史回测高分，多半是"泄漏"而不是"能力"</h3>
+<p>泄漏有两条互不替代的通道：模型训练语料里可能已有答案（记忆），联网检索会把预测时点之后公布的信息一并返回（检索）。只封一条没用——只限搜索，封不住记忆；只把题目挪到知识截止日之后，今天的搜索引擎照样能搜到已公布结果。FinForesight 的做法是同时控时点、控检索，再用实时前瞻题校准。</p>
+<p class="note">隐含前提：模型的知识截止日可信、检索服务可被完全代理。证据强度：强（美国市场事件方向 0.8232→0.7808→0.6006，实时为 0.5926）。</p>
+
+<h3>论点二：76% 缩的是"回测与实时的距离"，不是准确率</h3>
+<p>九组对照的平均绝对评分差从 0.1203 → 0.0618 → 0.0285，缩小约 76%。作者在 P32 明确写了"这里缩小的约 76% 指的是回测与实时评分之间的距离，而非预测准确率提升 76%，也不是投资收益的提升"。这句话是全文最容易被二次传播扭曲的地方。</p>
+<p class="note">隐含前提：一周窗口、美国市场、三个模型的九组对照可代表一般情形。证据强度：中（样本窄，作者自己也限定"换市场/任务/时段需重新核对"）。</p>
+
+<h3>论点三：决定预测成绩的是"模型+流程"的组合，不是模型单项</h3>
+<p>同一个 Claude Sonnet 4.5，配 Claude Code 时反事实推理与金融计算双满分，但综合预测分 0.6292；换金融专用 FinanceHarness 后两项不再满分，综合分反而升到 0.6797。反过来，DeepSeek V4 Flash 在 FinanceHarness 0.6887，换 GPT-Researcher 升到 0.7031。所谓"最强模型"在预测任务上不成立，只有"最强组合"。</p>
+<p class="note">隐含前提：各 harness 的工具集与提示词差异未被单独归因。证据强度：中强（6 模型×3 流程的横向对照，但最优组合因模型而异）。</p>
+
+<h3>论点四：平均分稳定是假象，单题翻转率才是稳健性指标</h3>
+<p>只改问法、不改含义与证据，17%–24% 的预测发生实质变化；数值扰动为 7%–9%。但平均有符号评分变化绝对值全部低于 0.0026——因为涨的和跌的互相抵消。用平均分评价一个投研系统，等于用净值曲线掩盖了单笔违约率。</p>
+<p class="note">隐含前提："实质变化"的容差定义合理、等价单位换算被正确放行。证据强度：强（四种配置一致）。</p>
+
+<h2>二、关键引文精读（一字未改）</h2>
+<div class="q"><span class="pn">P3</span>「研究覆盖中国内地、美国和香港三个股票市场，共包含 1,119 条测试记录，系统评估了八个模型与五种研究流程组合出的 22 种配置。」<span class="rd">解读：样本量足以做横向比较，但每个"市场×任务"格子里的题数仍可能偏薄。</span></div>
+<div class="q"><span class="pn">P6</span>「在论文的美国市场实验中，加入时点控制和内容过滤后，历史回测与实时预测的平均绝对评分差缩小了约 76%。」<span class="rd">解读：这是全篇的主结果，也是被引用时最易失真的数字。</span></div>
+<div class="q"><span class="pn">P8</span>「同一个模型换一套研究流程，资料怎么搜、工具怎么用、证据怎么组织，都可能影响预测结果。」<span class="rd">解读：把"选模型"降级为"选系统"，直接冲击以模型榜单采购 AI 投研的做法。</span></div>
+<div class="q"><span class="pn">P9</span>「在问题含义和证据都不变的情况下，仅改写问法，就有约 17%–24% 的预测发生实质变化。」<span class="rd">解读：这不是错误率，是一致性；一致性差的系统不能进实盘决策链。</span></div>
+<div class="q"><span class="pn">P24</span>「参考答案只对评估器可见，系统只能通过受控服务获取资料，交互全程留痕；作答完成后先锁定输出，再接受评分。」<span class="rd">解读：先锁输出再评分，是防"边看答案边改答案"的制度设计，值得照搬到内部评测。</span></div>
+<div class="q"><span class="pn">P26</span>「现实中很多网页的初始发布时间很早，但后续又补入了新财报或新行情，页面标注的发布日期却不会随之更新，只靠时间戳无法拦截这些事后信息。」<span class="rd">解读：这是"只查发布日期拦不住泄漏"的技术根因，也是内容过滤层必须存在的理由。</span></div>
+<div class="q"><span class="pn">P27</span>「Claude Sonnet 4.5 做美国市场事件方向预测时，不做过滤直接搜索的历史评分高达 0.8232；加入时点控制后降至 0.7808；再叠加内容过滤后进一步降至 0.6006，已经非常接近它在实时前瞻题上的真实评分 0.5926。」<span class="rd">解读：三层收紧后 0.6006 vs 实时 0.5926，误差 0.008——这才是"可信回测"的样子。</span></div>
+<div class="q"><span class="pn">P32</span>「九组对照的平均绝对评分差，从不做过滤时的 0.1203 降至加入时点控制后的 0.0618，再到叠加内容过滤后的 0.0285，两者差距缩小了约 76%。」<span class="rd">解读：注意作者紧接着的限定——缩的是距离，不是准确率。</span></div>
+<div class="q"><span class="pn">P37</span>「Claude Sonnet 4.5 搭配编程助手类流程 Claude Code 时，在反事实推理和金融计算两项诊断任务上均获得满分；但换成金融专用的 FinanceHarness 后，这两项虽然未能满分，综合预测分反而更高，达到 0.6797，高于搭配 Claude Code 时的 0.6292。」<span class="rd">解读：诊断题满分与预测能力脱钩，"会算"不等于"会判"。</span></div>
+<div class="q"><span class="pn">P46</span>「各配置的平均有符号评分变化，绝对值均低于 0.0026。」<span class="rd">解读：平均分几乎不动，单题却大面积翻转——平均值的正负抵消掩盖了脆弱性。</span></div>
+<div class="q"><span class="pn">P51</span>「看评测时不能只看平均分，还要追问三件事：系统依据的信息在预测时点是否真的可得、换一种问法是否还能得出一致判断，以及结论是否在自身目标市场和真实研究流程上经过检验。」<span class="rd">解读：可直接当作内部 AI 投研采购清单的三条硬问题。</span></div>
+
+<h2>三、关键数据梳理</h2>
+<table>
+<tr><th>指标</th><th>数值</th><th>出处</th></tr>
+<tr><td>基准规模</td><td>1,119 条测试记录；3 个市场；8 个模型；5 种流程；22 种配置</td><td>P3</td></tr>
+<tr><td>历史 vs 实时（美国事件方向，Claude Sonnet 4.5）</td><td>0.8232（裸搜）→ 0.7808（时点）→ 0.6006（+内容过滤）｜实时 0.5926</td><td>P27</td></tr>
+<tr><td>九组平均绝对评分差</td><td>0.1203 → 0.0618 → 0.0285（缩窄约 76%）</td><td>P32</td></tr>
+<tr><td>T1 vs T2 记忆效应</td><td>27 组对照中 25 组早期历史题得分更高；收益排序与基本面任务无一例外</td><td>P20</td></tr>
+<tr><td>问法改写导致的实质变化率</td><td>17%–24%（GPT-4.1-mini + GPT-Researcher 为 23.67%）</td><td>P45</td></tr>
+<tr><td>数值扰动导致的实质变化率</td><td>7%–9%（同上配置 9.17%）</td><td>P45</td></tr>
+<tr><td>同模型换流程的综合分</td><td>Claude Code 0.6292 → FinanceHarness 0.6797；DeepSeek V4 Flash 0.6887 → GPT-Researcher 0.7031</td><td>P37 P40</td></tr>
+</table>
+
+<h2>四、逻辑链条与隐含前提</h2>
+<p><b>链条</b>：历史回测易被记忆与检索污染（现象）→ 需按知识截止日切 T1/T2/T3 三段（方法）→ 三道检索闸门（时点、版本、内容过滤）使历史分向实时分收敛（数据）→ 用 T3 校准 T2、以 T2 提供即时反馈（机制）→ 系统评估须给五元组口径、稳健性须看单题翻转（启示）。</p>
+<p><b>核心前提</b>：①知识截止日与模型实际训练数据边界一致；②评估器的参考答案不可穿透；③"实质变化"的判定阈值事先固定。边界：结论只在指定市场、任务与时间段成立，作者本人强调换环境要重新核对（P34）。</p>
+
+<h2>五、分歧与反方观点</h2>
+<ul>
+<li><b>与"模型榜单派"的分歧</b>：主流评测用 MMLU/推理计算类题目给模型打分，本文证明这些分数与预测能力脱钩（P38）。</li>
+<li><b>作者自留的两组反例</b>：Gemini 与 Claude 在收益排序任务上，只加时点控制的分数反而比再叠内容过滤更接近实时（P33）——说明过滤层并非单调改进。</li>
+<li><b>可质疑处</b>：T2 与 T3 的对照只有美国市场一周窗口的九组，"76%"的外推能力有限；且内容过滤用固定提示词，其自身准确性未单独评估。</li>
+</ul>
+
+<h2>六、投资落点</h2>
+<ol>
+<li><b>若要把 AI Agent 纳入投研链路，先建"受控回测"而非"裸测"</b>：无时点控制+内容过滤的历史分数会系统性虚高（0.82 vs 0.59），据此选模型等于给自己加杠杆。</li>
+<li><b>采购口径改为五元组</b>：模型 + 研究流程 + 任务类型 + 市场 + 信息控制条件；只报一个模型名的评测结果一律不接受。</li>
+<li><b>稳健性用"翻转率"验</b>：同一问题换三种问法重跑，单题结论变化超过 1/5 的系统，不能用于单笔决策，只能用于线索生成。</li>
+<li><b>可借用的机制</b>：把每日精读卡的结论做"锁定—复盘"——记录时点锁定判断，事后按真实结果打分，积累本地 T2 语料，比等实时验证快得多。</li>
+</ol>
+
+<h2>七、延伸思考</h2>
+<ul>
+<li>如果把"时点控制+内容过滤"套到我们自己每天的精读卡上，历史回溯的胜率会掉多少？掉的那部分里，多少是泄漏、多少是能力？</li>
+<li>为什么"改问法"的扰动（17–24%）显著大于"改数值"（7–9%）？是否说明模型对语义框架的敏感度高于对数字精度的敏感度？</li>
+<li>平均分为零变化但单题大面积翻转，这种"统计上稳健、决策上脆弱"的系统，适合配置在什么环节（研究/风控/交易）？</li>
+<li>如果 T2 反馈能显著提升 T3，AI 投研系统的迭代速度会不会变成新的竞争壁垒？谁能拿到干净的 T2 语料，谁就领先？</li>
+</ul>
+
+<div class="foot">本卡为信息整理与逻辑拆解，不构成投资建议。引文标段落号，一字未改。</div>
+</div></body></html>
