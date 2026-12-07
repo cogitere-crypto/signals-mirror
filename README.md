@@ -6,6 +6,7 @@
 - `daily/YYYY-MM-DD.html.enc`：网页版（含图）
 - `daily/latest.md.enc`：最新一期纯文本版
 - `daily/latest.html.enc`：最新一期网页版
+- `archive/YYYY-MM-DD_HHMM.md.enc`、`archive/YYYY-MM-DD_HHMM.html.enc`：每次出刊的存档，只增不改（同一天重出会多一份，文件名里的 HHMM 是北京时间）
 
 解密（把口令存成本地文件 pass.txt）：
 
