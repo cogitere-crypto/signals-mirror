@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{background:#f6f7f9;margin:0;padding:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+.wrap{max-width:760px;margin:0 auto;background:#fff;padding:18px 18px 26px;}
+h1{color:#1a3a5c;font-size:19px;line-height:1.45;margin:6px 0 8px;border-left:4px solid #c8a45c;padding-left:10px;}
+.meta{color:#7a828c;font-size:12px;line-height:1.6;margin-bottom:14px;border-bottom:1px solid #e6e8eb;padding-bottom:10px;}
+h2{color:#1a3a5c;font-size:15px;margin:20px 0 8px;padding-bottom:5px;border-bottom:1px solid #e6e8eb;}
+h3{color:#1a3a5c;font-size:14px;margin:12px 0 4px;}
+p{font-size:14px;line-height:1.78;color:#24292f;margin:7px 0;}
+blockquote{margin:8px 0;padding:8px 10px;background:#f4f6f9;border-left:3px solid #c8a45c;font-size:13.5px;line-height:1.72;color:#1f2a37;}
+blockquote cite{display:block;margin-top:5px;color:#8a929c;font-style:normal;font-size:12px;}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;}
+th{background:#1a3a5c;color:#fff;padding:6px 8px;text-align:left;font-weight:500;}
+td{padding:6px 8px;border-bottom:1px solid #e6e8eb;color:#24292f;vertical-align:top;}
+tr:nth-child(even) td{background:#fafbfc;}
+ul,ol{margin:6px 0 6px 20px;padding:0;}
+li{font-size:14px;line-height:1.78;margin:4px 0;color:#24292f;}
+.tag{display:inline-block;background:#1a3a5c;color:#fff;font-size:11px;padding:1px 6px;border-radius:2px;margin-right:6px;}
+.warn{background:#fdf6ec;border-left:3px solid #c8a45c;padding:8px 10px;font-size:13px;line-height:1.7;margin:10px 0;}
+.foot{color:#8a929c;font-size:11.5px;margin-top:22px;border-top:1px solid #e6e8eb;padding-top:10px;}
+</style></head><body><div class="wrap"><h1>NeurIPS 2026：没有未来信息，LLM 如何预测股票收益？</h1><div class="meta">狄奥尼索斯之歌（AQR/Bryan Kelly 等，arXiv:2607.11889v3）｜原文 4721 字｜2026-12-06 11:19</div>
+<h2>一、核心论点拆解</h2>
+<h3>论点一：前视偏差可以在「模型层」产生，而不只是数据层</h3>
+<p>论文的起点是一个很少被认真对待的问题：即使新闻、收益标签、训练/测试集都按时间切好，语言模型本身在预训练里就可能见过「后来发生了什么」。它把未来信息编码进新闻 Embedding，再带进回测——下游怎么切时间都切不掉（P3、P13、P6）。</p>
+<p><strong>隐含前提</strong>：Embedding 会实质携带与未来收益相关的信息，而不是被模型泛化能力抹平。<strong>证据强度</strong>：强——用「Full 版（2024 年底模型处理历史新闻）」做对照，夏普反而更低（P49），这是能反证「泄漏会抬升收益」的实验设计。</p>
+<h3>论点二：按年打点的 PIT 模型，仍保留可用语言能力</h3>
+<p>团队按年保存检查点（2014 年新闻用截至 2013 年底的模型），把规模推到约 42 亿参数、1 万亿 token 的 PIT-4B，2024 年底检查点 HellaSwag 达 72.2%，高于 ChronoGPT 的 43.9%，接近 Gemma-3-4B / LLaMA-7B 的 76.0%（P16、P17）。</p>
+<p><strong>隐含前提</strong>：语言理解能力足够支撑「读懂公司新闻」这件事，而不是只做词袋。<strong>证据强度</strong>：中偏强——基准分接近主流小模型，但难推理任务仍有差距（P18）。</p>
+<h3>论点三：剥离已知公司特征后，新闻仍有增量选股信息</h3>
+<p>方法上做了两件关键事：一是把新闻转成 4,096 维向量后，在横截面上对已有公司特征回归、只用残差（P25）；二是把每个维度直接当成一条多空组合，用岭惩罚的最大夏普回归合成 4,096 条基础组合（P30-P34）。结果：基础版夏普 1.02、微调版 1.53，而 Full 版只有 0.82 和 1.18（P9、P49）。</p>
+<p><strong>隐含前提</strong>：残差里剩下的确实是「新闻的信息」而非噪声；MSRR 的收缩不会把真信号一起压掉。<strong>证据强度</strong>：中——样本外仅 2014-01 至 2020-05（P20），未覆盖 2021 后的市场结构。</p>
+
+<h2>二、关键引文精读</h2>
+<blockquote>「即使新闻、收益标签和训练测试集都严格按照时间对齐，语言模型本身仍可能引入前视偏差（Look-ahead Bias）。」<cite>P3</cite></blockquote>
+<p>把「泄漏」的位置从数据管线挪到了模型权重，这是本轮金融 LLM 研究最重要的方法论提醒。</p>
+<blockquote>「LLM 可能在预训练中接触过未来信息，并通过新闻 Embedding 将这些信息带入回测。」<cite>P6</cite></blockquote>
+<p>传播通道被指名：不是标签、不是特征工程，而是 Embedding 本身。</p>
+<blockquote>「在基于 LLM 的新闻选股策略中，前视偏差可能在文本特征提取阶段就已经产生。」<cite>P13</cite></blockquote>
+<p>所以「按时间划分训练集/测试集」这类常规做法在这里是无效的防线。</p>
+<blockquote>「使用历史时点模型构建策略，基础版和微调版策略的样本外年化夏普分别达到 1.02 和 1.53；固定使用 2024 年底的模型处理历史新闻，两者反而降至 0.82 和 1.18。」<cite>P9</cite></blockquote>
+<p>这是全篇的核心实证。注意方向：知道未来反而更差。说明「更多文本」改变的是表示空间，未必改善预测力（P50）。</p>
+<blockquote>「控制基础版策略收益后，微调版仍取得 11.41% 的年化 Alpha，在 1% 水平上显著。」<cite>P10</cite></blockquote>
+<p>微调不是「同一信号的加强版」，而是提供了基础模型没捕捉到的收益维度（反向回归仅 3.20% 且不显著，P46）。</p>
+<blockquote>「假如模型只是识别出这种差异，那么新闻组合即使赚钱，也可能是在重复已有公司特征所包含的信息。」<cite>P24</cite></blockquote>
+<p>这段话解释了横截面残差化的必要性：不做正交化，赚的钱可能只是「小盘/价值」的代理。</p>
+<blockquote>「若直接寻找过去夏普最高的配置，很容易对偶然出现的收益模式赋予过高权重。」<cite>P32</cite></blockquote>
+<p>4,096 条基础组合高度相关、月度样本不足，直接优化必然过拟合；岭惩罚是必需的收缩手段。</p>
+<blockquote>「模型更擅长遵循指令，并不保证生成的新闻向量一定更适合选股。」<cite>P43</cite></blockquote>
+<p>ChronoGPT 微调后夏普从 0.67 掉到 0.27，是最好的反例：能力提升与信号质量是两件事。</p>
+<blockquote>「前视偏差并不一定会抬高回测收益，但一旦模型接触了未来信息，研究者就难以准确评估其在真实历史信息条件下的预测能力。」<cite>P51</cite></blockquote>
+<p>这句比「泄漏会虚增收益」更准确：伤害的是可评估性，而不是收益率本身。</p>
+<blockquote>「对于金融领域的 LLM 研究而言，Point-in-Time 不应只停留在数据层面，也需要延伸到模型层面。」<cite>P52</cite></blockquote>
+<p>可直接落地为内部规范：任何用 LLM 做的历史回测，必须同时锁定「数据时点」与「模型时点」。</p>
+
+<h2>三、关键数据梳理</h2>
+<table><tr><th>项目</th><th>数值</th><th>出处</th></tr>
+<tr><td>PIT-4B / PIT-4B-FT 样本外年化夏普</td><td>1.02 / 1.53</td><td>P9、P42</td></tr>
+<tr><td>Full 版（2024 年底模型）夏普</td><td>0.82 / 1.18</td><td>P49</td></tr>
+<tr><td>微调版相对基础版年化 Alpha</td><td>11.41%（NW 标准误 3.66%）</td><td>P10、P46</td></tr>
+<tr><td>模型规模</td><td>PIT-4B 约 42 亿参数 / 1 万亿 token；PIT-1.5B 15 亿 / 1700 亿</td><td>P16</td></tr>
+<tr><td>HellaSwag（2024 检查点）</td><td>PIT-4B 72.2%，ChronoGPT 43.9%，Gemma-3-4B / LLaMA-7B 76.0%</td><td>P17</td></tr>
+<tr><td>新闻 Embedding / 基础组合</td><td>4,096 维 / 4,096 条</td><td>P21、P30</td></tr>
+<tr><td>样本外区间</td><td>2014-01 至 2020-05</td><td>P20</td></tr>
+</table>
+
+<h2>四、逻辑链条与隐含前提</h2>
+<p><strong>现象</strong>：LLM 新闻选股回测漂亮但不可复现。<strong>数据</strong>：Full 版夏普低于 PIT 版、Alpha 检验显著。<strong>原因</strong>：预训练接触未来信息 → Embedding 携带泄漏 → 回测不可评估。<strong>趋势</strong>：金融 LLM 研究从「数据对齐」走向「模型对齐」，PIT 检查点会成为标配。<strong>启示</strong>：看到「LLM 挖新闻 alpha」的结论，第一个问题应是模型训练截止到哪一天。</p>
+<p><strong>核心前提与边界</strong>：(1) FineWeb 英文网页语料能代表模型「当时可知」的世界；(2) Dow Jones 新闻覆盖度足以支撑横截面；(3) 2021 年后市场结构与 2014-2020 相似。第三条最脆弱。</p>
+
+<h2>五、分歧与反方观点</h2>
+<p>反方观点一：只要在下游模型里严格滚动训练、并把 Embedding 冻结在当期，泄漏就已被控制——不必重建 20 个模型检查点，成本高得离谱。论文用 Full vs PIT 的夏普差（1.02 vs 0.82）反驳：冻结也挡不住 Embedding 里的未来信息。</p>
+<p>反方观点二：11.41% 的 Alpha 可能来自微调引入的「风格暴露」而非新信息。论文的防线是控制基础版收益的回归 + Newey-West 检验，但仍未做完整的因子归因，这条质疑没有完全关闭。</p>
+
+<h2>六、投资落点</h2>
+<ol>
+<li><strong>对自有研究流程的硬约束</strong>：任何「LLM 读研报/新闻 → 回测」的结论，必须标注模型训练截止日；跨截止日的比较一律不可信（P52）。</li>
+<li><strong>可复用的方法组件</strong>：横截面残差化（剥离市值/估值等已知特征）+ 维度即组合 + MSRR 岭收缩，这套流程可以移植到中文语料的因子检验。</li>
+<li><strong>对文本因子的判断标准</strong>：先看与已有特征的增量 Alpha，再看绝对夏普；否则容易把「小盘+动量」重包装成 AI alpha。</li>
+<li><strong>产业含义</strong>：PIT 数据集与历史模型检查点本身可能成为数据/算力生意的细分品类（推论，非论文结论）。</li>
+</ol>
+<div class="warn">风险提示：①样本外止于 2020-05，未经历 2022 加息与 2023-2026 AI 行情；②英文新闻结论不能直接外推到 A 股公告/中文媒体；③模型检查点训练成本极高，个人/小团队难以复制。</div>
+
+<h2>七、延伸思考（跟踪清单）</h2>
+<ol>
+<li>PIT-4B 的检查点与代码是否开放？若不开放，「模型层 PIT」只是少数机构的特权。</li>
+<li>把同样的实验搬到中文公告语料，残差化后还剩多少增量？</li>
+<li>微调版多出的 11.41% Alpha，做完整因子归因后归零吗？</li>
+<li>若 2021 年后重跑，AI 主题自身的暴涨会不会让「新闻信号」退化为「主题暴露」？</li>
+</ol>
+<div class="foot">数据聚合 · AI 整理生成 | 2026-12-06 晚20:30批 | 本地存档备查</div></div></body></html>
