@@ -1,0 +1,71 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>精读卡 · MiniMax M4：算力受限下把 2.74 万亿参数跑上国产芯片</title><style>
+body{background:#fff;color:#141414;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.75;margin:0;padding:16px 14px;max-width:760px;}
+h1{font-size:19px;line-height:1.45;margin:0 0 8px;border-left:4px solid #141414;padding-left:9px;}
+.meta{font-size:12px;color:#6d6d6d;margin-bottom:14px;border-bottom:1px solid #e5e5e5;padding-bottom:10px;}
+.lead{background:#f4f4f4;padding:9px 11px;border-radius:4px;font-size:13.5px;margin:12px 0 18px;}
+h2{font-size:14.5px;margin:22px 0 9px;padding-bottom:5px;border-bottom:1px solid #141414;letter-spacing:.5px;}
+h3{font-size:13.5px;margin:14px 0 5px;color:#141414;}
+p{font-size:13.5px;margin:6px 0;}
+ul{margin:6px 0;padding-left:19px;}
+li{font-size:13.5px;margin:5px 0;}
+.q{background:#fafafa;border-left:3px solid #b8b8b8;padding:7px 10px;margin:7px 0;font-size:13px;color:#262626;}
+.q b{color:#141414;}
+.kv{font-size:12.5px;color:#555;margin-left:3px;}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px;}
+th{background:#141414;color:#fff;text-align:left;padding:5px 6px;font-weight:500;}
+td{border-bottom:1px solid #e2e2e2;padding:5px 6px;vertical-align:top;}
+.flag{font-size:12px;color:#8a6d3b;background:#fdf6e3;padding:2px 6px;border-radius:3px;}
+.foot{font-size:11.5px;color:#909090;margin-top:22px;border-top:1px solid #e5e5e5;padding-top:8px;}
+</style></head><body><h1>精读卡 · MiniMax M4：算力受限下把 2.74 万亿参数跑上国产芯片</h1><div class='meta'>Z Potentials ｜ 2026-12-04 21:15 ｜ 原文 3,810 字 ｜ <span class='flag'>一方媒体深度</span></div><div class='lead'>核心不是“又一个大模型”，而是<b>在进口旗舰卡见底、HBM 紧缺的约束下，用架构与系统工程把 2.74 万亿参数的基座搬上昇腾 950DT 与平头哥真武 M890</b>，并把 API 打到每百万 Token 输入 5 元。这是一条与硅谷“堆卡大力出奇迹”相反的路线。</div>
+<h2>一、论点拆解</h2>
+<ul>
+<li><b>论点 1｜规模不降反升，是战略选择。</b> 在蒸馏收紧、算力受限的一年里，MiniMax 没有走“做小模型+接闭源”的路线，而是把基座做到 2.74 万亿总参、660 亿激活，用稀疏化换“参数规模 × 可负担推理”。</li>
+<li><b>论点 2｜真正的护城河是软硬协同的算子工程。</b> 68 层注意力全部换成自研 MSA2，把 KV 显存压到 1/4、解码吞吐拉到 8 倍，才让 13% 纸面算力的芯片跑得动。</li>
+<li><b>论点 3｜定价即战略。</b> 5/20/0.3 元的国内 API 价，等于用近 3 万亿基座去打轻量模型的账单水位，直接压缩同业价格空间。</li>
+</ul>
+
+<h2>二、引文精读</h2>
+<div class='q'><b>P3</b>「这是一个总参数达2.74万亿、单Token激活660亿、支持百万上下文的原生多模态大模型。」<span class='kv'>规模与形态定义</span></div>
+<div class='q'><b>P4</b>「在 Arena.ai 的 Agent Arena 开源榜单中，MiniMax-M4 以 1194 分拿下开源第一，领先第二名 Hy4 27 分……相比其前代排在第 13 位的 MiniMax-M3.1-Flash，M4 一口气拉高 149 分，直接跃升 12 个身位登顶。」<span class='kv'>第三方排名，可复核</span></div>
+<div class='q'><b>P8</b>「国内 API 定价仅为每百万 Token 输入 5 元、输出 20 元、缓存读取 0.3 元，跑出了轻量级模型的速度与账单水位。」<span class='kv'>价格带定位</span></div>
+<div class='q'><b>P23</b>「以昇腾 950DT 为例，对比英伟达旗舰 GB300，前者的 HBM 显存容量仅为后者的 50%，峰值算力更是只有 13%。」<span class='kv'>硬件差距的量化前提</span></div>
+<div class='q'><b>P25</b>「单 Token 所需的 KV 显存直接下降了 4 倍，预填充和解码吞吐分别提升 4.48 倍与 8 倍。」<span class='kv'>架构改动的直接产出</span></div>
+
+<h2>三、数据表</h2>
+<table>
+<tr><th>项目</th><th>数值</th><th>口径/出处</th></tr>
+<tr><td>总参数 / 单 Token 激活</td><td>2.74 万亿 / 660 亿</td><td>官方（P3）</td></tr>
+<tr><td>Agent Arena 开源榜</td><td>1194 分，第一；领先 27 分</td><td>Arena.ai（P4）</td></tr>
+<tr><td>较前代提升</td><td>+149 分 / +12 位（13 位→第 1）</td><td>同上（P4）</td></tr>
+<tr><td>国内 API</td><td>输入 5 元 / 输出 20 元 / 缓存读 0.3 元（每百万 Token）</td><td>官方（P8）</td></tr>
+<tr><td>昇腾 950DT 相对 GB300</td><td>HBM 50%、峰值算力 13%</td><td>文中对比（P23）</td></tr>
+<tr><td>MSA2 收益</td><td>KV 显存↓4 倍；预填充↑4.48 倍；解码↑8 倍</td><td>官方（P25）</td></tr>
+<tr><td>RL 算力占研发</td><td>30%–40%；本代 RL≈预训练 20% 算力；RSI 约 15%</td><td>文中披露</td></tr>
+</table>
+
+<h2>四、逻辑链与隐含前提</h2>
+<p>链条：<b>进口卡受限 → 只能上国产芯片 → 纸面算力差 7.7 倍 → 必须在注意力/显存/存储三层重构 → 单卡有效吞吐反超 → 超大基座可售 → 用价格换份额</b>。</p>
+<ul>
+<li><b>隐含前提 A：</b> 国产芯片供给可随训练规模扩产，且互联（超节点）不掉链子。</li>
+<li><b>隐含前提 B：</b> MSA2 的稀疏近似不显著损失长上下文与多模态精度——文中只给了吞吐与显存，没有给同口径精度对比。</li>
+<li><b>隐含前提 C：</b> KV 卸载到普通 SSD 后，随机读带宽与寿命可承受线上并发；这点在高并发推理下是硬约束。</li>
+</ul>
+<p><b>证据强度：</b> 参数、定价、榜单为可复核硬数据（强）；“13% 算力跑出 GB300 三倍吞吐”是跨模型（M4 vs Kimi-K3.1）、跨硬件的对比，不是同模型同口径，证据强度<b>中偏弱</b>，不宜直接外推为“国产卡效率超英伟达”。</p>
+
+<h2>五、分歧</h2>
+<p>与行业主流“蒸馏+小模型+闭源调用”路线正面相反。文中给出的反驳理由是算力受限下“借外力”不可持续；但反方观点同样成立：超大基座的边际智能增益是否值得 3 倍以上推理成本，缺少 A/B 级证据。</p>
+
+<h2>六、落点</h2>
+<ul>
+<li><b>国产算力链：</b> 昇腾 950DT、平头哥真武 M890 进入“可训超大模型”的实证名单，超节点与互联环节的订单能见度提升。</li>
+<li><b>存储侧反向受益：</b> KV 卸载到企业级 SSD 意味着 AI 服务器单机 SSD 容量/带宽配置上修，利好企业级 SSD 与主控。</li>
+<li><b>云与模型 API：</b> 5 元/百万 Token 的定价会把国内 MaaS 毛利压到“算力租金”水平，云厂商 AI 收入的估值逻辑需从“卖 Token”转向“卖算力+生态”。</li>
+<li><b>风险对冲：</b> 若蒸馏监管继续收紧，“大基座自研”是唯一合规路径，国产基座标的的稀缺性上升。</li>
+</ul>
+
+<h2>七、延伸思考</h2>
+<ul>
+<li>MSA2 的“提前两层索引预测”是近似检索，长上下文任务（如百万级文档问答）的召回率是否下降？这是它能否替代闭源旗舰的关键检验点。</li>
+<li>若 RL 算力占比真从 20% 提到 50%，则训练侧资本开支结构会从“预训练堆卡”转向“环境与评测”，评测基础设施（沙箱、仿真环境）会成为新的瓶颈与投资方向。</li>
+</ul>
+<div class='foot'>本卡为原文压缩精读，数字与引文均取自原文；引文一字未改。信源日频 · 晚批 20261205_2030</div></body></html>

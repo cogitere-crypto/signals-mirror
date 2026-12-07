@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>精读卡 · 如何量化美联储？开源一个鹰鸽指数</title><style>
+body{background:#fff;color:#141414;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.75;margin:0;padding:16px 14px;max-width:760px;}
+h1{font-size:19px;line-height:1.45;margin:0 0 8px;border-left:4px solid #141414;padding-left:9px;}
+.meta{font-size:12px;color:#6d6d6d;margin-bottom:14px;border-bottom:1px solid #e5e5e5;padding-bottom:10px;}
+.lead{background:#f4f4f4;padding:9px 11px;border-radius:4px;font-size:13.5px;margin:12px 0 18px;}
+h2{font-size:14.5px;margin:22px 0 9px;padding-bottom:5px;border-bottom:1px solid #141414;letter-spacing:.5px;}
+h3{font-size:13.5px;margin:14px 0 5px;color:#141414;}
+p{font-size:13.5px;margin:6px 0;}
+ul{margin:6px 0;padding-left:19px;}
+li{font-size:13.5px;margin:5px 0;}
+.q{background:#fafafa;border-left:3px solid #b8b8b8;padding:7px 10px;margin:7px 0;font-size:13px;color:#262626;}
+.q b{color:#141414;}
+.kv{font-size:12.5px;color:#555;margin-left:3px;}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px;}
+th{background:#141414;color:#fff;text-align:left;padding:5px 6px;font-weight:500;}
+td{border-bottom:1px solid #e2e2e2;padding:5px 6px;vertical-align:top;}
+.flag{font-size:12px;color:#8a6d3b;background:#fdf6e3;padding:2px 6px;border-radius:3px;}
+.foot{font-size:11.5px;color:#909090;margin-top:22px;border-top:1px solid #e5e5e5;padding-top:8px;}
+</style></head><body><h1>精读卡 · 如何量化美联储？开源一个鹰鸽指数</h1><div class='meta'>宏观边际MacroMar ｜ 2026-12-04 21:14 ｜ 原文 736 字 ｜ <span class='flag'>一方个人观点 · 自建指数</span></div><div class='lead'>把联储官员讲话逐句打分、按场合/领域/票权/职务加权，做成一条鹰鸽指数：<b>历次加息都发生在指数转正之后、降息都在转负之后，且提前一个季度以上；指数约领先风险资产 3 个月</b>。作者据此判断“未来一个季度风险资产仍不宜太乐观”。</div>
+<h2>一、论点拆解</h2>
+<ul>
+<li><b>论点 1｜政策语言可被量化。</b> 逐句打分 + 边际变化（同一议题前后对比）+ 权重（场合/领域/票权/职务），比只看点阵图更超前。</li>
+<li><b>论点 2｜指数对政策转向有领先性。</b> 历史上加息均在转正后、降息均在转负后，领先一个季度以上。</li>
+<li><b>论点 3｜指数领先风险资产约 3 个月。</b> 每轮转鹰后约一个季度出现风险资产共振回落。</li>
+</ul>
+
+<h2>二、引文精读</h2>
+<div class='q'><b>P4</b>「这个联储鹰鸽指数，就是拿过去积累的大批联储讲话材料，逐篇逐句打分训练出来的。」<span class='kv'>方法</span></div>
+<div class='q'><b>P7</b>「过去十几年里每次加息全都发生在指数转正之后，而每次降息也都发生在指数转负之后，而且往往能提前一个季度以上给出联储转向信号。」<span class='kv'>核心验证</span></div>
+<div class='q'><b>P8</b>「鹰鸽指数大约领先风险资产约3个月……从最新鹰鸽指数来看，未来一个季度，风险资产仍不宜太乐观。」<span class='kv'>当前结论</span></div>
+<div class='q'><b>P11</b>「鹰鸽指数的数据接口完全免费开放……网址：ocmacro.com/dashboard/fed」<span class='kv'>可复核入口</span></div>
+
+<h2>三、逻辑链与隐含前提</h2>
+<p>链条：<b>讲话文本 → 逐句鹰鸽打分 → 加权合成指数 → 指数转正/转负 → 领先政策 1 季度、领先风险资产 3 个月</b>。</p>
+<ul>
+<li><b>隐含前提 A：</b> 官员讲话与最终投票一致性高；若出现“讲话鸽、投票鹰”的分裂，指数会失真。</li>
+<li><b>隐含前提 B：</b> “领先 3 个月”是样本内统计规律，未给样本外检验与误报率——这是判断其可用性的关键缺口。</li>
+</ul>
+<p><b>证据强度：</b> 方法透明、数据免费可核（中偏强）；领先性与当前结论属单一作者自建指标，无第三方验证（弱中）。</p>
+
+<h2>四、落点</h2>
+<ul>
+<li><b>可直接用：</b> 把该指数作为“政策转向”的高频先行指标，与点阵图、FedWatch 概率交叉验证；若指数与 FedWatch 背离，优先信指数（其领先性已被作者回溯）。</li>
+<li><b>风险提示：</b> 单一自建指标的误报不可忽视，宜作为“减仓触发器”而非“做空依据”。</li>
+<li><b>与今日中粮观点互补：</b> 中粮判断“非农爆冷→宽松交易窗口”，本卡判断“指数仍偏鹰→一个季度内风险资产不宜乐观”，两者构成短多中空的组合，而非矛盾。</li>
+</ul>
+<div class='foot'>本卡为原文压缩精读，数字与引文均取自原文；引文一字未改。信源日频 · 晚批 20261205_2030</div></body></html>
