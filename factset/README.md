@@ -2,7 +2,7 @@
 
 FactSet 每周五发布的 Earnings Insight 报告原版 PDF，全周次自动归档。
 
-共 359 期，最近更新：2026-12-14 16:22
+共 360 期，最近更新：2026-12-19 03:10
 
 | 期次日期 | 文件 | 大小 |
 | --- | --- | --- |
@@ -365,5 +365,6 @@ FactSet 每周五发布的 Earnings Insight 报告原版 PDF，全周次自动�
 | 2026-11-20 | 2026-11-20_EarningsInsight_112026.pdf | 979 KB |
 | 2026-12-04 | 2026-12-04_EarningsInsight_120426.pdf | 1,204 KB |
 | 2026-12-11 | 2026-12-11_EarningsInsight_121126.pdf | 1,164 KB |
+| 2026-12-18 | 2026-12-18_EarningsInsight_121826.pdf | 1,183 KB |
 
-> 数据来源：FactSet Earnings Insight。仅作个人研究归档。
+> 数据来源：FactSet Earnings Insight（insight.factset.com / advantage.factset.com）。仅作个人研究归档。
