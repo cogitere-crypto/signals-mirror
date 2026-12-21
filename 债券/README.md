@@ -32,6 +32,7 @@
 | `index_931080_monthly.csv` | 931080 月末收盘（原始快照，未加工） | 37 |
 | `build_30y.py` | 面板与校验的完整复现脚本（只读上面两个输入） | — |
 | `summary.json` | 误差统计、久期自检、锚点校验结果（机器可读） | — |
+| `index.html` | 本文的网页阅读版（无横滑，由 `render_html.py` 生成） | — |
 
 `30y_cgb_panel_monthly.csv` 列含义（共 16 列）：`month`、`month_end_date`（该月最后一个有曲线数据的交易日）、`y1/y5/y10/y30`（%）、`slope_30_10_bp`、`y30_syn`（代理值）、`y30_syn_err_bp`（代理−真值）、`idx_931080`、`idx_ret_m_pct`（价格月收益）、`tr_est_m_pct`（总收益近似）、`sources`（`cgb_curve`/`idx931080`/`tl_available` 组合）。
 
@@ -85,6 +86,8 @@
 python pull_chinabond.py          # 2012–2026，输出 raw_chinabond_cgb_yield.csv
 # 2) 构建面板与校验
 python build_30y.py               # 读 raw_chinabond_cgb_yield.csv + index_931080_monthly.csv
+# 3) 生成网页阅读版（可选）
+python render_html.py             # README.md -> index.html
 ```
 
 依赖：`pandas`、`numpy`、`akshare`（仅第一步需要）。`build_30y.py` 不联网：给它两个输入 CSV，就能完整重算出面板、误差统计与久期自检。

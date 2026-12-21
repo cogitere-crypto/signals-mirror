@@ -1,0 +1,113 @@
+{
+ "panel_rows": 156,
+ "range": [
+  "2014-01",
+  "2026-12"
+ ],
+ "y30_full": {
+  "start": "2014-01",
+  "end": "2026-12",
+  "min": 1.824,
+  "max": 5.069
+ },
+ "slope_err_by_year": {
+  "2014": {
+   "n": 12,
+   "mean_bp": 0.6,
+   "mae_bp": 2.6,
+   "p95_abs_bp": 6.4,
+   "max_abs_bp": 8.8
+  },
+  "2015": {
+   "n": 12,
+   "mean_bp": -4.8,
+   "mae_bp": 11.5,
+   "p95_abs_bp": 22.5,
+   "max_abs_bp": 23.3
+  },
+  "2016": {
+   "n": 12,
+   "mean_bp": 5.4,
+   "mae_bp": 9.6,
+   "p95_abs_bp": 22.3,
+   "max_abs_bp": 23.3
+  },
+  "2017": {
+   "n": 12,
+   "mean_bp": 0.7,
+   "mae_bp": 6.7,
+   "p95_abs_bp": 15.4,
+   "max_abs_bp": 15.8
+  },
+  "2021": {
+   "n": 12,
+   "mean_bp": 5.9,
+   "mae_bp": 6.5,
+   "p95_abs_bp": 14.6,
+   "max_abs_bp": 14.6
+  },
+  "2024": {
+   "n": 12,
+   "mean_bp": 5.9,
+   "mae_bp": 6.4,
+   "p95_abs_bp": 16.5,
+   "max_abs_bp": 20.0
+  },
+  "2025": {
+   "n": 12,
+   "mean_bp": -5.7,
+   "mae_bp": 6.2,
+   "p95_abs_bp": 15.7,
+   "max_abs_bp": 16.2
+  },
+  "2026": {
+   "n": 12,
+   "mean_bp": -8.0,
+   "mae_bp": 9.1,
+   "p95_abs_bp": 20.0,
+   "max_abs_bp": 20.4
+  }
+ },
+ "slope_err_all": {
+  "n": 156,
+  "mean_bp": -0.0,
+  "mae_bp": 6.7,
+  "p95_abs_bp": 19.4,
+  "max_abs_bp": 23.3
+ },
+ "index_check": {
+  "window": [
+   "2014-02",
+   "2016-12"
+  ],
+  "implied_modified_duration": 14.59,
+  "r2": 0.755,
+  "n": 34
+ },
+ "bond_anchor_check": {
+  "date": "2014-10-31",
+  "bond": "140025.IB 14附息国债25",
+  "bond_ytm": 4.3077,
+  "curve_y30": 4.2552,
+  "diff_bp": 5.2,
+  "note": "新券中债估值高于曲线点，属正常新老券溢价（流动性/票息结构）"
+ },
+ "tl_first_trading_day": "2023-04-21",
+ "annual_duration_check": {
+  "2014": {
+   "price_return_pct": 20.91,
+   "dy30_bp": -99.3,
+   "implied_duration": 21.1
+  },
+  "2015": {
+   "price_return_pct": 8.95,
+   "dy30_bp": -50.8,
+   "implied_duration": 17.6
+  },
+  "2016": {
+   "price_return_pct": 6.03,
+   "dy30_bp": -2.9,
+   "implied_duration": 206.5
+  }
+ }
+}

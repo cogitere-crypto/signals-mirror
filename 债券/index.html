@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30 年期国债：三口径拼接数据包</title>
+<style>
+:root{--ink:#1d232b;--muted:#5c6b7a;--line:#e3e8ee;--accent:#0b5fa5;--bg:#fbfcfd;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;}
+main{max-width:860px;margin:0 auto;padding:48px 22px 96px;}
+h1{font-size:30px;line-height:1.35;margin:0 0 6px;letter-spacing:-.3px}
+h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:28px 0 8px}
+p{margin:12px 0}
+blockquote{margin:18px 0;padding:14px 18px;background:#f2f6fa;border-left:3px solid var(--accent);
+ color:var(--muted);border-radius:0 6px 6px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;table-layout:fixed}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;
+ word-break:break-word;overflow-wrap:anywhere}
+th{background:#f1f5f9;font-weight:600;white-space:nowrap}
+tr:nth-child(even) td{background:#fcfdfe}
+code{background:#eef2f6;padding:1.5px 5px;border-radius:4px;font-size:13.5px;
+ font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+pre{background:#0f1720;color:#dfe7ef;padding:16px 18px;border-radius:8px;overflow:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;color:inherit;padding:0}
+ul,ol{padding-left:22px;margin:12px 0}
+li{margin:7px 0}
+strong{font-weight:650}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+a{color:var(--accent)}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);
+ color:var(--muted);font-size:13px}
+@media(max-width:640px){main{padding:28px 14px 60px}h1{font-size:24px}table{font-size:13px}th{white-space:normal}}
+</style></head>
+<body><main>
+<h1>30 年期国债：三口径拼接数据包</h1>
+<blockquote>
+<p>用途：为 2014–2015 这类"没有 TL 期货、没有 30 年国债 ETF、也没有财政部官方关键期限 30 年收益率"的时段，提供可回测的 30 年久期暴露与收益率序列。
+更新日：2026-12-21　｜　数据截止：2026-12-18 ｜　维护：个人研究自用</p>
+</blockquote>
+<hr />
+<h2>一、结论速览</h2>
+<p><strong>先纠正一个前提</strong>：30 年期国债<strong>收益率</strong>在 2014 年是有的——中债国债收益率曲线自 2012-01-04 起就带 30 年点，日频、无缺口（本包 3739 个交易日全覆盖，2014-10-31 为 4.2552%）。当年"找不到"，卡在入口而非市场：</p>
+<ul>
+<li>财政部<strong>官方关键期限</strong>收益率 2016-10-28 才首次公布 30 年（2014 年公布 1/3/5/7/10 年）——这是官方口径的缺失，不是数据缺失；</li>
+<li>交易所/行情软件默认只展示 1/3/5/7/10 年关键期限，30 年在"非关键期限"里；</li>
+<li>30 年国债<strong>期货</strong>（TL）2023-04-21 才上市、30 年国债 <strong>ETF</strong>（511090/511130）2023-05、2024-03 才生效——这两条确实是制度性空白，无法补历史。</li>
+</ul>
+<p>因此三条可接口径的定位是：<strong>曲线是主口径（真值、全覆盖），指数是收益口径（可算总回报），斜率代理是"假装当时没有 30 年"的对照口径</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>口径</th>
+<th>可用区间</th>
+<th>频率</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 中债 30 年收益率（曲线）</td>
+<td>2012-01-04 起</td>
+<td>日频</td>
+<td>主口径/真值锚</td>
+</tr>
+<tr>
+<td>② 30 年国债指数 931080</td>
+<td>2013-12-31 起（本包含 2014-01～2016-12 月末）</td>
+<td>月末</td>
+<td>收益口径</td>
+</tr>
+<tr>
+<td>③ 10Y + 斜率代理</td>
+<td>2014-01 起（用 250 日斜率均值）</td>
+<td>日/月</td>
+<td>对照口径</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>二、文件清单</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+<th>行数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>30y_cgb_curve_daily.csv</code></td>
+<td>中债国债曲线日频：1/3/5/7/10/30 年 + 30-10 斜率</td>
+<td>3739</td>
+</tr>
+<tr>
+<td><code>30y_cgb_panel_monthly.csv</code></td>
+<td>月末面板：y30、斜率、代理值、误差、指数、来源标记</td>
+<td>156</td>
+</tr>
+<tr>
+<td><code>index_931080_monthly.csv</code></td>
+<td>931080 月末收盘（原始快照，未加工）</td>
+<td>37</td>
+</tr>
+<tr>
+<td><code>build_30y.py</code></td>
+<td>面板与校验的完整复现脚本（只读上面两个输入）</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>summary.json</code></td>
+<td>误差统计、久期自检、锚点校验结果（机器可读）</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>index.html</code></td>
+<td>本文的网页阅读版（无横滑，由 <code>render_html.py</code> 生成）</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><code>30y_cgb_panel_monthly.csv</code> 列含义（共 16 列）：<code>month</code>、<code>month_end_date</code>（该月最后一个有曲线数据的交易日）、<code>y1/y5/y10/y30</code>（%）、<code>slope_30_10_bp</code>、<code>y30_syn</code>（代理值）、<code>y30_syn_err_bp</code>（代理−真值）、<code>idx_931080</code>、<code>idx_ret_m_pct</code>（价格月收益）、<code>tr_est_m_pct</code>（总收益近似）、<code>sources</code>（<code>cgb_curve</code>/<code>idx931080</code>/<code>tl_available</code> 组合）。</p>
+<hr />
+<h2>三、规则（口径怎么拼、怎么算）</h2>
+<p><strong>R1 主口径唯一真值。</strong> 30 年收益率一律取中债国债收益率曲线月末值（<code>y30</code>），不做插值、不做平滑。月末取"该月最后一个有曲线数据的交易日"，可能是 28–31 日中任一天（如 2014-01 取 01-30、2026-12 取 12-18），<code>month_end_date</code> 列如实记录。</p>
+<p><strong>R2 指数口径按月收益接。</strong> 931080 只用于<strong>收益</strong>，不用于收益率。价格月收益 <code>idx_ret_m_pct</code>；总收益近似 <code>tr_est_m_pct = 价格月收益 + y30/12</code>（当月票息按月末收益率折算）。首月（2014-01）无前值，收益留空，不补。</p>
+<p><strong>R3 斜率代理严禁偷看未来。</strong> <code>y30_syn = y10 + slope_ma</code>，其中 <code>slope_ma</code> 为<strong>截至 t−1 个交易日</strong>的 250 日（30Y−10Y）斜率均值，最少 60 个观测。这样代理值只用当期 10Y 和<strong>历史</strong>斜率，符合"当时只有 10Y 可用"的信息约束。若改用当期斜率，误差会趋近 0——那是套套逻辑，不可用于回测。</p>
+<p><strong>R4 三口径分工，不混用。</strong> 收益率类研究（曲线形态、期限溢价、久期信号）用 R1；组合收益/净值回测用 R2；"若当年只有 10Y 会怎样"的反事实对照用 R3。<strong>不要把 ①②③ 拼成一条连续序列</strong>——三者量纲不同（%、点位、元），拼接会产生伪跳变。</p>
+<p><strong>R5 拼接口径。</strong> 若必须做跨期回测：2014-01 起用 R1 收益率 → 以当时修正久期（30 年期约 17–21，见第四节自检）折算价格收益 → 加票息；有 931080 的月份（2014-01～2016-12）改用 R2 实测收益校准；2023-04 之后可直接用 TL 主力合约或 511090/511130 净值的真实交易价格。切换点须在结果里显式标注，不做静默切换。</p>
+<hr />
+<h2>四、校验（三个锚点，都通过）</h2>
+<table>
+<thead>
+<tr>
+<th>校验</th>
+<th>结果</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>个券 vs 曲线</td>
+<td>140025 估值 4.3077% vs 曲线 4.2552%，差 +5.2bp</td>
+<td>2014-10-31，新券溢价属正常量级，支持"曲线可当个券代理"</td>
+</tr>
+<tr>
+<td>指数 vs 曲线（年度）</td>
+<td>2014 隐含久期 21.1；2015 为 17.6</td>
+<td>价格收益 / Δy30，与 30 年期 4.3% 票息债理论久期（~17.7）吻合</td>
+</tr>
+<tr>
+<td>斜率代理误差</td>
+<td>全样本 MAE 6.7bp，P95 19.4bp，最大 23.3bp</td>
+<td>2014 年最准（MAE 2.6bp）；2015/2016 最差（11.5/9.6bp）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么 2015–2016 误差大</strong>：这两年 30Y−10Y 斜率剧烈摆动（45bp→79bp→57bp），历史均值预测必然滞后。这正是"斜率法只能当对照、不能当主口径"的量化依据。</p>
+<p>2016 年的指数久期自检（价格 +6.03% 而 Δy30 仅 −2.9bp，算出 206 的荒谬值）不可用：该年价格涨幅主要来自票息与骑乘，不是收益率下行，说明<strong>年度久期校验只在 Δy 足够大时有效</strong>，此处如实标注而非剔除。</p>
+<hr />
+<h2>五、局限（用之前必读）</h2>
+<ol>
+<li><strong>指数只有 2014-01～2016-12 的 36 个月末值</strong>，2017 年之后未接。原因见第 6 条。若需要长历史收益序列，须另找 931080 日频源或改用中债 30 年财富指数。</li>
+<li><strong>指数值是 iFinD 月末收盘快照，非可程序化复现</strong>。同一标的两次取数曾返回"月收盘"与"日收盘抽样"两种口径（如 2014-02 月收盘 102.206 vs 2014-02-22 日收盘 101.547），本包统一采用<strong>月末收盘</strong>口径，并已用 2014-01-31=101.181、2014-12-31=122.070 等与日频抽样交叉核对一致。</li>
+<li><strong>指数月末日与曲线月末日可能差 1–2 个交易日</strong>（如曲线 2014-01-30、指数 2014-01-31）。这会让月度回归的久期估计被系统性衰减：月度回归得 14.59（R²=0.755），年度校验得 17.6–21.1。<strong>做久期测算请用年度或日频，不要用月度回归值</strong>。</li>
+<li><strong>总收益只是近似</strong>。<code>tr_est_m_pct</code> 用 y30/12 代替真实票息现金流，未含再投资、未扣税、未处理付息日错位。中债/中证全收益版（如 931080CNY050）无可靠取数路径，本包不提供。</li>
+<li><strong>③ 斜率代理有系统性滞后</strong>，均值回归假设在斜率趋势期会连续偏错 20bp 以上；只能用于"粗颗粒度方向"或敏感性分析，不能用于定价、不能用于计算 carry/rolldown 的精确值。</li>
+<li><strong>取数通道有硬约束</strong>（复现时会撞到）：akshare 的 <code>index_zh_a_hist</code>、<code>stock_zh_index_daily_em</code> 取 931080 报 <code>RemoteDisconnected</code>；<code>stock_zh_index_daily(symbol='sh931080')</code> 报 <code>KeyError 'date'</code>；东财 datacenter 的 <code>RPT_BOND_CB_MULTIYC</code> 等报表 ID 全部"报表配置不存在"；iFinD 的 <code>get_security_indicators</code> 会把长表<strong>截断</strong>（"数据被截断，目前无生成csv权限"），其日频输出不可当完整序列。中债曲线只能按年拉（<code>ak.bond_china_yield</code> 单次跨年返回空）。</li>
+<li><strong>2014-01～2014-10 没有 30 年个券估值链</strong>。当期在售 30 年券为 140025（2014-10-27 起息、10-31 上市），其前无同券估值可接；更早的 30 年券代码未经核实，本包<strong>不填、不猜</strong>。该段若需个券口径，只能用 R3 或曲线真值替代，并显式标注 <code>index_implied</code> / <code>cgb_curve</code>。</li>
+<li><strong>期货/ETF 的历史空白不可补</strong>：TL 2023-04-21 上市、511090 于 2023-05-19 生效、511130 于 2024-03-20 生效。任何声称 2014–2015 有 30 年国债期货或 ETF 数据的序列都是伪造。</li>
+</ol>
+<hr />
+<h2>六、复现</h2>
+<pre><code class="language-powershell"># 1) 拉中债曲线（必须逐年，单次调用不能跨年）
+python pull_chinabond.py          # 2012–2026，输出 raw_chinabond_cgb_yield.csv
+# 2) 构建面板与校验
+python build_30y.py               # 读 raw_chinabond_cgb_yield.csv + index_931080_monthly.csv
+# 3) 生成网页阅读版（可选）
+python render_html.py             # README.md -&gt; index.html
+</code></pre>
+<p>依赖：<code>pandas</code>、<code>numpy</code>、<code>akshare</code>（仅第一步需要）。<code>build_30y.py</code> 不联网：给它两个输入 CSV，就能完整重算出面板、误差统计与久期自检。</p>
+<p><code>summary.json</code> 字段：<code>slope_err_by_year</code>（分年误差）、<code>slope_err_all</code>（全样本）、<code>index_check</code>（月度回归久期）、<code>annual_duration_check</code>（年度久期）、<code>bond_anchor_check</code>（个券锚点）。</p>
+<hr />
+<h2>七、声明</h2>
+<p>数据来源于中债估值中心公开收益率曲线（经 akshare 接口）、中证指数 931080（经 iFinD 终端取数）、中债个券估值。<strong>版权归原机构所有，本仓库仅作个人研究留痕，不再分发、不用于商业用途、不构成投资建议。</strong> 若原机构要求，可随时移除本目录。</p>
+<footer>由 <code>render_html.py</code> 从 <code>README.md</code> 自动生成，请勿手改本页；改规则请改 README 后重跑。</footer>
+</main></body></html>
