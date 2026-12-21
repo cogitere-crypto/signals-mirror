@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30 年期国债：独立口径取数与月度核对（2014-2016）</title>
+<style>
+:root{--ink:#1d232b;--muted:#5c6b7a;--line:#e3e8ee;--accent:#0b5fa5;--bg:#fbfcfd;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.78 -apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;}
+main{max-width:880px;margin:0 auto;padding:46px 22px 96px;}
+h1{font-size:29px;line-height:1.35;margin:0 0 6px;letter-spacing:-.3px}
+h2{font-size:21px;margin:42px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:12px 0}
+blockquote{margin:16px 0;padding:13px 16px;background:#f2f6fa;border-left:3px solid var(--accent);
+ color:var(--muted);border-radius:0 6px 6px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;table-layout:fixed}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;
+ word-break:break-word;overflow-wrap:anywhere}
+th{background:#f1f5f9;font-weight:600}
+tr:nth-child(even) td{background:#fcfdfe}
+code{background:#eef2f6;padding:1.5px 5px;border-radius:4px;font-size:13.5px;
+ font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+ul,ol{padding-left:22px;margin:12px 0}
+li{margin:7px 0}
+strong{font-weight:650}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+a{color:var(--accent)}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);
+ color:var(--muted);font-size:13px}
+@media(max-width:640px){main{padding:26px 14px 60px}h1{font-size:23px}table{font-size:13px}}
+</style></head>
+<body><main>
+<h1>30 年期国债：独立口径取数与"月度对不上"核对（2014-01～2016-12）</h1>
+<blockquote>
+<p>目的：给已有三口径拼接包（中债曲线日频 / 中证 931080 月末 / 斜率代理）配一套可直接取数、可复现的独立核对口径，并定位"月收益对不上"的真实原因。
+纪律：<strong>不估算、不线性插值、缺就写缺</strong>。所有 CSV 均为原始取数，列固定为 <code>date,value,source</code>。</p>
+</blockquote>
+<hr />
+<h2>一、结论（先看这里）</h2>
+<ol>
+<li><strong>单券口径不是第四种独立口径，它和曲线同源</strong>。四只 30Y 国债的中债估价收益率与中债 30Y 曲线：日均利差 −0.20～−1.13bp、日变动相关 0.9986～1.0000（详见 <code>diag_bond_vs_curve.csv</code>）。2014-2016 年用曲线代替个券是成立的，误差量级 1bp。</li>
+<li><strong>931080 日频已拿全</strong>：2014-2016 共 733 个交易日（全历史 3174 个交易日，2013-12-02～2026-12-18）。它不是纯价格指数，是<strong>含息（全价）</strong>口径。</li>
+<li><strong>你估的 0.58 斜率不是久期问题</strong>。固定 14.6 久期乘曲线月变动，36 个月：回归斜率 <strong>0.999</strong>、相关 <strong>0.867</strong>。0.58 意味着你那条合成的波动率是指数的约 1.7 倍（等价久期 ≈ 14.6/0.58 ≈ 25），所以再乘 0.7 只是把 25 折回 17.5，仍然偏高。</li>
+<li><strong>2015-03 其实对得上</strong>：指数 −4.20%，14.6 久期合成 −4.70%，差 0.50pp。你算到 −5.4%，是因为合成端久期约 25、再打 0.7 折。</li>
+<li><strong>2015-05 是唯一方向相反、且任何收益率口径都解释不了的月份</strong>：指数 −3.96%，而当月曲线只跌 10.28bp（按 14.6 久期应 <strong>+1.50%</strong>），单券 140025 的中债估价收益率也从 4.1166% 降到 4.0157%（应涨约 1.5%）。方向相反 → <strong>不是收益率驱动</strong>。</li>
+<li><strong>那 −5.5pp 的落差是"几天"造成的，不是"一个月"</strong>：2015-05 逐日残差累计 −5.52pp，其中 05-08（指数 −1.22%、当日曲线 −6.98bp，残差 −2.24pp）、05-26（−0.92%、−2.28bp，残差 −1.25pp）、05-28（−0.59%，残差 −1.07pp）、05-19（−0.67%，残差 −0.70pp）四天贡献 −5.3pp。同一段 4-5 月里，正常交易日指数与曲线的偏离多在 ±0.3pp 内。这是<strong>成分券估值重定价（中债估值跳变）/成分调整</strong>的特征，不是曲线取错。</li>
+<li><strong>累计差额就是票息</strong>：36 个月指数累计 <strong>+39.67%</strong>，纯价格合成 <strong>+22.34%</strong>，差 <strong>17.33pp</strong>（约 5.8%/年，与 2014-2016 年 30Y 票息 3.52%～5.05%、加权约 4.4% 加上上涨行情的复利效应同量级）。所以对不上的三块是：<strong>① 票息没加；② 久期用错（25 vs 14.6）；③ 2015-05 等个别月份被估值重定价打乱</strong>。</li>
+<li><strong>日频层面幅度对、时点错</strong>：指数日波动 0.427%，与 14.6 久期隐含波动 0.427% 完全相等；但日相关仅 0.45（R² 0.20），所以按日回归得到的 beta 只有 6.6。这不是久期错，是指数日频估值更新不连续、成批补调。</li>
+</ol>
+<hr />
+<h2>二、四项交付状态</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>结果</th>
+<th>免登录 / 条款要点</th>
+<th>程序化低频</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 30Y 单券日频中债估价收益率</td>
+<td><strong>拿到 4 只</strong>：130025(192)、140025(544)、150017(134)、160019(72)，另给主券链 736 行</td>
+<td>需 iFinD（同花顺）授权账号，非免登录；中债估值本身为付费数据，转授权受限制</td>
+<td>可以，但单次返回约 100 行截断，必须按 ≤100 天窗口分段取</td>
+</tr>
+<tr>
+<td>② 中证 931080 日频收盘</td>
+<td><strong>拿到全历史 3174 行</strong>（2014-2016 段 733 行）</td>
+<td><strong>免登录</strong>：<code>csindex.com.cn</code> 官方 JSON 接口，仅需 UA + Referer</td>
+<td>可以，一次可拉 10 年以上，无频控问题</td>
+</tr>
+<tr>
+<td>③ 中债-30 年期国债指数（CBA21801）</td>
+<td><strong>未取到</strong>（存在性已确认，接口返回"未查询到数据"）</td>
+<td>查询页免登录可看，但数据接口需会话/授权；正式发布走 DQ 终端或授权信息商</td>
+<td>目前不行，未打通</td>
+</tr>
+<tr>
+<td>④ 中债 30Y 曲线（对照组）</td>
+<td>3739 行（2012-01-04～2026-12-18）</td>
+<td><strong>免登录</strong>：<code>yield.chinabond.com.cn</code> 曲线查询页</td>
+<td>可以，HTML 解析</td>
+</tr>
+</tbody>
+</table>
+<h3>① 单券日频取数与口径（这是最容易被坑的一项）</h3>
+<ul>
+<li>工具：同花顺 iFinD 的证券指标查询（<code>market="债券"</code>）。<strong>query 里必须显式写"估价收益率(%)（中债）"</strong>。</li>
+<li>若只说"到期收益率"，返回的是 <strong>"到期收益率（央行规则）"</strong>，那是<strong>步进值</strong>（数周不变），不能当日频用。同一个 2016-12-31：央行规则口径 3.7651%，中债估价口径 3.5621%，<strong>差 20.3bp</strong>。混用会直接毁掉结论——上一版 README 里"140025 与曲线差 +5.2bp"就是用了央行规则口径，换成中债估价后 2014-10-31 是 4.2551 vs 曲线 4.2552，<strong>差 0.1bp</strong>。</li>
+<li>单次返回上限约 101～115 行，超出提示"数据被截断"，所以按 ≤100 天窗口分段。带"仅交易日"字样会返回空，不要加。</li>
+<li><strong>缺失即缺失</strong>：中债估值对流动性差的券并非每日都给值，本包没有补任何值。缺口清单：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>券</th>
+<th>区间</th>
+<th>应有</th>
+<th>实有</th>
+<th>缺</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>130025.IB</td>
+<td>2014-01-02～2014-10-24</td>
+<td>202</td>
+<td>192</td>
+<td>10</td>
+</tr>
+<tr>
+<td>140025.IB</td>
+<td>2014-10-27～2016-12-30</td>
+<td>547</td>
+<td>544</td>
+<td>3</td>
+</tr>
+<tr>
+<td>150017.IB</td>
+<td>2015-07-27～2016-04-20</td>
+<td>183</td>
+<td>134</td>
+<td>49</td>
+</tr>
+<tr>
+<td>160019.IB</td>
+<td>2016-08-22～2016-12-30</td>
+<td>91</td>
+<td>72</td>
+<td>19</td>
+</tr>
+</tbody>
+</table>
+<p>130025 缺：01-22、02-11、03-05、03-25、05-14、05-26、05-27、06-20、07-02、07-15。140025 缺：2015-10-10、2016-01-19、2016-04-29。另两只缺口过长，见 <code>diag_coverage</code> 说明（本包未单独出 CSV，缺口日期以"应有−实有"复算即可）。</p>
+<h3>② 中证 931080 的"是什么"与"不是什么"</h3>
+<ul>
+<li>接口：<code>https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=931080&amp;startDate=YYYYMMDD&amp;endDate=YYYYMMDD</code>，UTF-8 <strong>BOM</strong> JSON，需 <code>User-Agent</code> + <code>Referer: https://www.csindex.com.cn/</code>。</li>
+<li>全历史 2013-12-02～2026-12-18，3174 个交易日，<strong>无缺失</strong>；已剔除 1 行周末重复值（2013-12-01 与 12-02 同值，属接口补齐日）。</li>
+<li>口径：官方英文名含 "<strong>(Futures Deliverables)</strong>"，是<strong>可交割券</strong>口径；实测为<strong>含息/全价</strong>（2014 年 +20.50% 落在纯久期 +17.39% 与久期+票息 +22.54% 之间；各付息日无票息量级下跌）。<strong>中证官方编制说明未能取到</strong>（factsheet 403），所以"含息"是实证推断，<code>全价 / 净价 / 财富</code>三者的官方区分<strong>查不到</strong>，本包不做猜测。</li>
+</ul>
+<h3>③ 中债 30Y 指数为什么没拿到</h3>
+<ul>
+<li>指数确实存在：中文"中债-30 年期国债指数"，财富指数代码 <strong>CBA21801</strong>（Wind 侧 CBA21801.CS），基日 2010-12-31 基点 100，成分=发行期限 30 年且待偿期 25～30 年的记账式国债（不含特别国债）。</li>
+<li>查询页 <code>http://yield.chinabond.com.cn/cbweb-mn/indices/single_index_query</code> 免登录可看，但数据是 AJAX。树接口 <code>POST .../indices/queryTree?locale=zh_CN</code> 可取到 519 个节点，"中债-30 年期国债指数"的 indexid = <code>8a8b2cef77b239980177b485d20a6379</code>。</li>
+<li>结果接口 <code>POST .../indices/singleIndexQueryResult?indexid=...</code>，试了 <code>zslxt</code> 空/ZSZ/CF、附加 startDate/endDate 等 4 种组合，<strong>全部返回 <code>{"emsg":"未查询到数据"}</code></strong>。判断需要会话 cookie 或日期由另一接口预设，本轮未打通。</li>
+<li><strong>结论：查不到。</strong> 要拿到需要中债 DQ 终端或授权信息商（Wind/同花顺/iFinD 的中债指数模块），本机无 DQ 终端。</li>
+</ul>
+<hr />
+<h2>三、规则（写死，可复现）</h2>
+<ol>
+<li><strong>口径唯一化</strong>：只用"估价收益率(%)（中债）"。任何"到期收益率（央行规则）"的数值不得与本包数据拼接。</li>
+<li><strong>不插值、不估算、不跨券调平</strong>：主券链 <code>bond_30y_ondash_chain_daily.csv</code> 由 130025（至 2014-10-24）+ 140025（自 2014-10-27）直接拼接，缝处留空，不做利差调整（两券实测重叠期外的量级差 &lt;1bp）。</li>
+<li><strong>月收益一律月末对月末</strong>（当月最后一个交易日收盘/最后一个交易日收益率），不用"月内首日"。</li>
+<li><strong>收益分解三分法</strong>：
+   - 价格项 = −D × Δy，D 取 14.6（由月度回归反解，斜率 0.999）；
+   - 票息项 = 按月票息/12 累积（本包不生成该列，只用于解释差额）；
+   - 残差项 = 指数收益 − 价格项 − 票息项，<strong>残差为正/负不得归因于收益率</strong>，先查当日是否有估值跳变。</li>
+<li><strong>931080 只能当"含息总收益"用</strong>，与曲线价格合成对比时必须先扣票息，否则会系统性高估指数。</li>
+<li><strong>指数日频不可用于估计久期</strong>：2014-2016 段日 R² 仅 0.20，回归出的 beta=6.6 是时点错位的伪值；久期要用月度或 TL 上市后（2023-04-21 起，R² 0.786、久期 16.3）的样本。</li>
+</ol>
+<hr />
+<h2>四、关键量化（可直接引用）</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>2014-2016</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指数累计收益</td>
+<td>+39.67%</td>
+<td>月末对月末</td>
+</tr>
+<tr>
+<td>价格合成（D=14.6，算术和）</td>
+<td>+22.34%</td>
+<td>不含票息</td>
+</tr>
+<tr>
+<td>差额</td>
+<td>+17.33pp</td>
+<td>≈ 票息 + 复利，缺官方编制说明无法再细分</td>
+</tr>
+<tr>
+<td>月度回归斜率 / 相关</td>
+<td>0.999 / 0.867</td>
+<td>36 个月</td>
+</tr>
+<tr>
+<td>日频久期（回归）</td>
+<td>6.6</td>
+<td>R² 0.20，属伪值</td>
+</tr>
+<tr>
+<td>日频波动比</td>
+<td>0.427% vs 0.427%</td>
+<td>指数 vs 14.6 久期隐含，幅度相等</td>
+</tr>
+<tr>
+<td>四只券 vs 曲线 日均利差</td>
+<td>−0.20～−1.13bp</td>
+<td>日变动相关 ≥0.9986</td>
+</tr>
+</tbody>
+</table>
+<p>分窗口的久期/方差比（含 2023-04 后 TL 上市样本）见 <code>diag_bond_vs_curve.csv</code> 与上一版 <code>summary.json</code>。</p>
+<hr />
+<h2>五、文件清单</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+<th>行数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>csindex_931080_daily.csv</code></td>
+<td>中证 931080 日收盘，date/value/source</td>
+<td>3174</td>
+</tr>
+<tr>
+<td><code>chinabond_30y_curve_daily.csv</code></td>
+<td>中债国债曲线 30 年，date/value/source</td>
+<td>3739</td>
+</tr>
+<tr>
+<td><code>bond_140025_yield_daily.csv</code></td>
+<td>14 附息国债 25 中债估价收益率</td>
+<td>544</td>
+</tr>
+<tr>
+<td><code>bond_130025_yield_daily.csv</code></td>
+<td>13 附息国债 25 中债估价收益率</td>
+<td>192</td>
+</tr>
+<tr>
+<td><code>bond_150017_yield_daily.csv</code></td>
+<td>15 附息国债 17 中债估价收益率</td>
+<td>134</td>
+</tr>
+<tr>
+<td><code>bond_160019_yield_daily.csv</code></td>
+<td>16 附息国债 19 中债估价收益率</td>
+<td>72</td>
+</tr>
+<tr>
+<td><code>bond_30y_ondash_chain_daily.csv</code></td>
+<td>130025→140025 主券链（留缝不插值）</td>
+<td>736</td>
+</tr>
+<tr>
+<td><code>30y_cgb_issue_lineage_2012_2016.csv</code></td>
+<td>2012-2016 发行 30Y 国债谱系（含交易所代码）</td>
+<td>30</td>
+</tr>
+<tr>
+<td><code>diag_monthly_2014_2016.csv</code></td>
+<td>逐月：指数收益/曲线变动/合成/残差/隐含久期</td>
+<td>36</td>
+</tr>
+<tr>
+<td><code>diag_bond_vs_curve.csv</code></td>
+<td>每只券与曲线的利差与日变动相关</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>diag_140025_vs_curve_daily.csv</code></td>
+<td>140025 逐日利差</td>
+<td>544</td>
+</tr>
+<tr>
+<td><code>build_140025.py</code> <code>build_bonds.py</code> <code>build_package.py</code> <code>final_calc.py</code></td>
+<td>原始数据落盘与全部诊断的复现脚本</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>六、明说没做到的</h2>
+<ol>
+<li>中债 30Y 指数（CBA21801）<strong>日频未取到</strong>，第二个独立日频口径<strong>未建立</strong>。</li>
+<li>931080 的官方编制说明（全价/净价/财富、成分调整规则）<strong>未取得</strong>，含息判断是实证推断。</li>
+<li>150025（2015-10-18 发）、160008（2016-04-21 发）两只券的日频<strong>未取</strong>（预算内只做了 4 只）；谱系已在 <code>30y_cgb_issue_lineage_2012_2016.csv</code>，补齐只需按 ≤100 天窗口续取。</li>
+<li>2016-04-21～2016-08-21 这一段只有 140025 一只券，券间交叉核对在该段缺失。</li>
+<li>2015-05 的下跌究竟是"成分估值重定价"还是"成分调整"，本包只能定位到日（4 天贡献 −5.3pp），<strong>无法区分成因</strong>——需要中证成分调整公告，未取得。</li>
+</ol>
+<footer>本页由 <code>render_pkg.py</code> 从 <code>README.md</code> 生成；数据与脚本同目录，规则以 README 为准。</footer>
+</main></body></html>
